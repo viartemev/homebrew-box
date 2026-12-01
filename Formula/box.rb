@@ -3,14 +3,14 @@
 class Box < Formula
   desc "Coding agents in a microVM without real tokens"
   homepage "https://github.com/viartemev/box"
-  url "https://github.com/viartemev/box/archive/refs/tags/v0.1.3.tar.gz"
-  sha256 "5bb8dc70b04ab26b9bcdac609b7199916a4eedd8bd98d4e1f7d5ca3bdc3b33fb"
+  url "https://github.com/viartemev/box/archive/refs/tags/v0.1.4.tar.gz"
+  sha256 "d7b2c9ac47f543d8d56dafabff32dbf97863368f859aa66f8248e77f2d3c0ed5"
   license "MIT"
-  version "0.1.3"
+  version "0.1.4"
 
   bottle do
-    root_url "https://github.com/viartemev/box/releases/download/v0.1.3"
-    sha256 cellar: :any, arm64_tahoe: "d14c617c9162d753646e949373c10706334a325fd22ec9ebfa8893d968b8b0e6"
+    root_url "https://github.com/viartemev/box/releases/download/v0.1.4"
+    sha256 cellar: :any, arm64_tahoe: "0323c23e3287d5c142c5c99ec9ebda1a7e5a72d47ef7a8aa7c84e6f0084f0c3d"
   end
 
   depends_on "go" => :build
@@ -42,7 +42,8 @@ class Box < Formula
     # var/ переживает переустановку: старую ссылку убираем, иначе brew upgrade
     # падает на EEXIST.
     coredns = var/"box/bin/coredns"
-    coredns.unlink if coredns.symlink?
+    # var/ переживает установку: старая ссылка может висеть на снесённый keg.
+    coredns.delete if coredns.symlink? || coredns.exist?
     coredns.make_relative_symlink(libexec/"coredns")
     # MSB_HOME не выставляется: microsandbox не работает из префикса, куда может
     # писать кто-то ещё ("catalog ancestor … permits path substitution"). msb и
