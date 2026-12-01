@@ -3,14 +3,14 @@
 class Box < Formula
   desc "Coding agents in a microVM without real tokens"
   homepage "https://github.com/viartemev/box"
-  url "https://github.com/viartemev/box/archive/refs/tags/v0.1.4.tar.gz"
-  sha256 "d7b2c9ac47f543d8d56dafabff32dbf97863368f859aa66f8248e77f2d3c0ed5"
+  url "https://github.com/viartemev/box/archive/refs/tags/v0.1.5.tar.gz"
+  sha256 "fd4aceb6e86422c0bbb569769575e009d7661d6ef352ca493709863b4313bece"
   license "MIT"
-  version "0.1.4"
+  version "0.1.5"
 
   bottle do
-    root_url "https://github.com/viartemev/box/releases/download/v0.1.4"
-    sha256 cellar: :any, arm64_tahoe: "0323c23e3287d5c142c5c99ec9ebda1a7e5a72d47ef7a8aa7c84e6f0084f0c3d"
+    root_url "https://github.com/viartemev/box/releases/download/v0.1.5"
+    sha256 cellar: :any, arm64_tahoe: "f9111a35ccaf01dbe596a238b68be4c7be6c70e0860d3a8b0d1e3aee7207cf3c"
   end
 
   depends_on "go" => :build
@@ -36,15 +36,10 @@ class Box < Formula
     resource("coredns").stage { libexec.install "coredns" }
 
     # Состояние box — вне Cellar, как и положено: ~/.box остаётся у установки
-    # через install.sh, а у brew — var/box под префиксом.
-    (var/"box/bin").mkpath
+    # через install.sh, а у brew — var/box под префиксом. CoreDNS живёт в libexec,
+    # внутри keg: box находит его сам и берёт через стабильный opt/box. Симлинк в
+    # var/ не годится — файл вне keg ломает бутылку при переустановке.
     system "go", "build", "-trimpath", "-ldflags", "-s -w -X main.version=#{version}", "-o", libexec/"box-bin", "./cmd/box"
-    # var/ переживает переустановку: старую ссылку убираем, иначе brew upgrade
-    # падает на EEXIST.
-    coredns = var/"box/bin/coredns"
-    # var/ переживает установку: старая ссылка может висеть на снесённый keg.
-    coredns.delete if coredns.symlink? || coredns.exist?
-    coredns.make_relative_symlink(libexec/"coredns")
     # MSB_HOME не выставляется: microsandbox не работает из префикса, куда может
     # писать кто-то ещё ("catalog ancestor … permits path substitution"). msb и
     # libkrunfw лежат в libexec как источник, а box setup копирует их в ~/.microsandbox
