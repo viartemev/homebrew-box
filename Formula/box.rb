@@ -3,10 +3,10 @@
 class Box < Formula
   desc "Coding agents in a microVM without real tokens"
   homepage "https://github.com/viartemev/box"
-  url "https://github.com/viartemev/box/archive/refs/tags/v0.1.1.tar.gz"
-  sha256 "ddcc52bcffa1b62696b1a283eb740e3e090760f1ba58bab569ed661f4ffe4c77"
+  url "https://github.com/viartemev/box/archive/refs/tags/v0.1.2.tar.gz"
+  sha256 "029901ca4306944c6087ee507788df6e6ef2b6e502d08acffa26f03d372235f8"
   license "MIT"
-  version "0.1.1"
+  version "0.1.2"
 
   depends_on "go" => :build
   depends_on arch: :arm64 # microsandbox: microVM на libkrun, macOS Apple Silicon
